@@ -28,6 +28,8 @@ export type Project = {
   review?: StoreReview;
   /** A wide image for the case study header, for projects (such as web apps) without phone screenshots. */
   cover?: { src: string; alt: string };
+  /** Says where the screens come from, when they are not this project's own screenshots or store panels. */
+  screensNote?: string;
   /** A logo or brand image for the screen in the 3D world, used when there is no screenshot. */
   logo?: string;
   /** Two colours for the placeholder artwork. */
@@ -412,6 +414,68 @@ export const projects: Project[] = [
     tint: ["#7c5cff", "#1c1147"],
   },
   {
+    slug: "brame",
+    name: "Brame",
+    company: "Brame",
+    role: "Frontend Web Developer",
+    period: "2019 – 2021",
+    platforms: "Web",
+    summary: "Gamification marketing platform: the dashboard, the games and the game builder.",
+    overview:
+      "Brame is a gamification platform that lets marketing teams build branded games for their campaigns. I designed the game interfaces, wrote the game logic in vanilla JavaScript, and built the builder dashboard in React.",
+    story: {
+      challenge:
+        "A Brame game is a small branded web game inside a marketing campaign: a scratch card, a quiz, an advent calendar. It opens on whatever phone or laptop the customer happens to have, so it has to fit any screen and still run smoothly. Every client also wants its own prizes, so what a player can win cannot be written into the game. It has to come from that client's fields in the database.",
+      approach:
+        "I designed the interfaces for the games and wrote their logic in vanilla JavaScript, without a framework. The layouts adapt to the screen instead of assuming one size, and I worked on performance so the games stayed responsive. Prizes are read from each client's database fields, so one game can run for different clients with different awards. Next to the games I built the builder dashboard in React.",
+    },
+    contributions: [
+      "UI design for the branded games",
+      "Game logic in vanilla JavaScript",
+      "Builder dashboard in React",
+      "Responsive layouts and performance work for the games",
+      "Prizes customised per client from fields in the database",
+    ],
+    outcomes: [],
+    stack: ["JavaScript", "React", "Redux", "TypeScript", "Angular", "Node.js", "SASS"],
+    links: [{ label: "Website", href: "https://www.brame.io/" }],
+    screensNote: "Branded games built on the platform, as shown on brame.io.",
+    screenshots: [
+      {
+        src: "/images/projects/brame/game-lindt.jpg",
+        alt: "Lindt game made with Brame: find the egg hidden under one of three golden bunnies",
+      },
+      {
+        src: "/images/projects/brame/game-nespresso.jpg",
+        alt: "Nespresso quiz made with Brame: which celebrity coffee type are you?",
+      },
+      {
+        src: "/images/projects/brame/game-mcdonalds.jpg",
+        alt: "McDonald's scratch-and-win game made with Brame: scratch three products in a line",
+      },
+      {
+        src: "/images/projects/brame/game-spar.jpg",
+        alt: "SPAR advent calendar made with Brame, with a door for each day",
+      },
+      {
+        src: "/images/projects/brame/game-obi.jpg",
+        alt: "OBI game made with Brame: steer a lawn mower across a lawn",
+      },
+      {
+        src: "/images/projects/brame/game-kfc.jpg",
+        alt: "KFC game made with Brame: catch the falling order in a bucket",
+      },
+    ],
+    cover: {
+      src: "/images/projects/brame/cover.jpg",
+      alt: "Brame illustration: a branded game card surrounded by reward and settings widgets.",
+    },
+    logo: "/images/projects/brame/logo.png",
+    status: "Live",
+    featured: true,
+    tint: ["#f25fa0", "#3d0f27"],
+  },
+  {
     slug: "vi-appen",
     name: "VI Appen",
     company: "Codeus",
@@ -473,7 +537,6 @@ export const projects: Project[] = [
       },
     ],
     status: "Live",
-    featured: true,
     tint: ["#2f9e8f", "#0d2f2b"],
   },
   {
@@ -640,33 +703,6 @@ export const projects: Project[] = [
       },
     ],
     tint: ["#5b7cfa", "#131c45"],
-  },
-  {
-    slug: "brame",
-    name: "Brame",
-    company: "Brame",
-    role: "Frontend Web Developer",
-    period: "2019 – 2021",
-    platforms: "Web",
-    summary: "Gamification marketing platform: the dashboard, the games and the game builder.",
-    overview:
-      "Brame is a gamification platform that lets marketing teams build branded games for their campaigns. I built the dashboard that is the front end of the web app, developed game logic, and built the admin game builder.",
-    contributions: [
-      "Dashboard, the front end of the web app",
-      "Game logic for the branded games",
-      "Admin game builder",
-    ],
-    outcomes: [],
-    stack: ["Angular", "React", "Redux", "TypeScript", "Node.js", "SASS"],
-    links: [{ label: "Website", href: "https://www.brame.io/" }],
-    screenshots: [],
-    cover: {
-      src: "/images/projects/brame/cover.jpg",
-      alt: "Brame illustration: a branded game card surrounded by reward and settings widgets.",
-    },
-    logo: "/images/projects/brame/logo.png",
-    status: "Live",
-    tint: ["#f25fa0", "#3d0f27"],
   },
   {
     slug: "bedtime-stories",

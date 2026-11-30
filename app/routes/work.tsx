@@ -73,7 +73,7 @@ export default function Work({ params }: Route.ComponentProps) {
             ))}
           </dl>
         </div>
-        {project.screenshots[0] && (
+        {project.screenshots[0] && !project.cover && (
           <div
             className="group relative flex items-center justify-center overflow-hidden rounded-2xl border border-line px-8 py-10"
             style={{ background: `linear-gradient(180deg, ${project.tint[0]}33, transparent)` }}
@@ -89,7 +89,7 @@ export default function Work({ params }: Route.ComponentProps) {
             />
           </div>
         )}
-        {!project.screenshots[0] && project.cover && (
+        {project.cover && (
           <img
             src={project.cover.src}
             alt={project.cover.alt}
@@ -204,8 +204,10 @@ export default function Work({ params }: Route.ComponentProps) {
           <h2 id="screens" className="font-display text-2xl font-semibold tracking-tight">
             Screens
           </h2>
-          {project.screenshots.some((shot) => shot.store) && (
-            <p className="mt-2 text-sm text-muted">The captioned panels are from the app's public store listing.</p>
+          {(project.screensNote || project.screenshots.some((shot) => shot.store)) && (
+            <p className="mt-2 text-sm text-muted">
+              {project.screensNote ?? "The captioned panels are from the app's public store listing."}
+            </p>
           )}
           <div className="mt-6">
             <Carousel

@@ -463,10 +463,9 @@ export function createWorld(
     frame.castShadow = true;
     screen.add(frame, face, back);
 
-    // Show the project's first screenshot (or its logo) on both faces; the tinted glow stays until it loads, or if
-    // there is neither.
-    const shot = project.screenshots[0]?.src;
-    const image = shot ?? project.logo;
+    // Show the project's logo, or else its first screenshot, on both faces; the tinted glow stays until it loads, or
+    // if there is neither.
+    const image = project.logo ?? project.screenshots[0]?.src;
     if (image) {
       textureLoader.load(image, (texture) => {
         if (disposed) return texture.dispose();
@@ -480,7 +479,7 @@ export function createWorld(
           texture.offset.x = (1 - texture.repeat.x) / 2;
         } else {
           texture.repeat.y = imageAspect / faceAspect;
-          texture.offset.y = (1 - texture.repeat.y) * (shot ? 1 : 0.5);
+          texture.offset.y = (1 - texture.repeat.y) * (project.logo ? 0.5 : 1);
         }
         const placeholder = face.material;
         face.material = back.material = new THREE.MeshBasicMaterial({ map: texture });
