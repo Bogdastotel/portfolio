@@ -229,56 +229,96 @@ function makeLabel(text: string, status: string | undefined) {
   return sprite;
 }
 
+/** An open-wheel race car, nose pointing +z. Wheels sit 2 apart to match `WHEELBASE`. */
 function buildCar(accent: THREE.Color) {
   const car = new THREE.Group();
   const tilt = new THREE.Group();
   car.add(tilt);
 
-  const paint = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.45, metalness: 0.1 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x151a22, roughness: 0.6 });
-  const glass = new THREE.MeshStandardMaterial({ color: 0x9fd8ff, roughness: 0.15, metalness: 0.4 });
-  const lamp = new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xffe9a3, emissiveIntensity: 1.6 });
+  const paint = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.35, metalness: 0.2 });
+  const carbon = new THREE.MeshStandardMaterial({ color: 0x151a22, roughness: 0.55 });
+  const rubber = new THREE.MeshStandardMaterial({ color: 0x0d1015, roughness: 0.85 });
+  const white = new THREE.MeshStandardMaterial({ color: 0xf2f4f7, roughness: 0.4 });
+  const visor = new THREE.MeshStandardMaterial({ color: 0x1b2433, roughness: 0.1, metalness: 0.6 });
   const tail = new THREE.MeshStandardMaterial({ color: 0xff5b4d, emissive: 0xff3b2f, emissiveIntensity: 0.6 });
 
-  const body = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.55, 3.2), paint);
-  body.position.y = 0.72;
-  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.55, 1.5), glass);
-  cabin.position.set(0, 1.25, -0.25);
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.1, 1.6), paint);
-  roof.position.set(0, 1.56, -0.25);
-  const bumper = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.22, 0.25), dark);
-  bumper.position.set(0, 0.5, 1.65);
-  const rear = bumper.clone();
-  rear.position.z = -1.65;
-  tilt.add(body, cabin, roof, bumper, rear);
+  const box = (w: number, h: number, d: number, material: THREE.Material, x: number, y: number, z: number) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+    mesh.position.set(x, y, z);
+    tilt.add(mesh);
+    return mesh;
+  };
 
-  for (const side of [-1, 1]) {
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.18, 0.08), lamp);
-    head.position.set(side * 0.55, 0.8, 1.62);
-    const back = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.14, 0.08), tail);
-    back.position.set(side * 0.55, 0.8, -1.62);
-    tilt.add(head, back);
-  }
+  // Floor, tub, sidepods and engine cover.
+  box(1.3, 0.08, 3.1, carbon, 0, 0.2, -0.2);
+  box(0.66, 0.42, 1.5, paint, 0, 0.47, 0.3);
+  box(1.36, 0.36, 1.25, paint, 0, 0.42, -0.35);
+  box(0.52, 0.5, 1.3, paint, 0, 0.72, -0.85).rotation.x = -0.12;
+  // Airbox above the driver's head, intake facing forward.
+  box(0.32, 0.34, 0.5, paint, 0, 1.04, -0.32);
+  box(0.22, 0.2, 0.04, carbon, 0, 1.08, -0.06);
 
-  const wheelGeometry = new THREE.CylinderGeometry(0.42, 0.42, 0.34, 18);
-  wheelGeometry.rotateZ(Math.PI / 2);
-  const hubGeometry = new THREE.BoxGeometry(0.36, 0.5, 0.12);
+  // Nose: a flattened, tapering square cone running down to the front wing.
+  const noseGeometry = new THREE.CylinderGeometry(0.08, 0.3, 1.5, 4);
+  noseGeometry.rotateY(Math.PI / 4);
+  noseGeometry.rotateX(Math.PI / 2);
+  const nose = new THREE.Mesh(noseGeometry, paint);
+  nose.scale.set(1, 0.6, 1);
+  nose.position.set(0, 0.36, 1.45);
+  nose.rotation.x = 0.1;
+  tilt.add(nose);
+
+  // Front wing: two planes and endplates.
+  box(2.0, 0.05, 0.42, carbon, 0, 0.14, 2.05);
+  box(1.9, 0.04, 0.24, paint, 0, 0.24, 1.95).rotation.x = 0.35;
+  for (const side of [-1, 1]) box(0.04, 0.24, 0.5, carbon, side * 1.0, 0.22, 2.03);
+
+  // Rear wing: main plane, flap, endplates and the pylon holding it up.
+  box(1.4, 0.05, 0.42, carbon, 0, 1.12, -1.78);
+  box(1.4, 0.04, 0.24, paint, 0, 1.28, -1.88).rotation.x = -0.5;
+  for (const side of [-1, 1]) box(0.04, 0.62, 0.62, paint, side * 0.72, 1.0, -1.8);
+  box(0.06, 0.5, 0.14, carbon, 0, 0.82, -1.72);
+  // Rain light, which doubles as the brake light.
+  box(0.24, 0.1, 0.05, tail, 0, 0.42, -1.86);
+
+  // Driver: helmet with a visor, under the halo.
+  const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.19, 16, 12), white);
+  helmet.position.set(0, 0.86, 0.12);
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.08, 0.1), visor);
+  glass.position.set(0, 0.87, 0.27);
+  const haloGeometry = new THREE.TorusGeometry(0.3, 0.03, 6, 20, Math.PI);
+  haloGeometry.rotateX(-Math.PI / 2);
+  const halo = new THREE.Mesh(haloGeometry, carbon);
+  halo.position.set(0, 1.0, 0.05);
+  tilt.add(helmet, glass, halo);
+  box(0.05, 0.3, 0.05, carbon, 0, 0.84, 0.36).rotation.x = -0.4;
+
+  // Exposed wheels, wider at the back, each on a pair of wishbones.
+  const hubGeometry = new THREE.BoxGeometry(0.1, 0.46, 0.14);
   const wheels: THREE.Mesh[] = [];
   const steering: THREE.Group[] = [];
   for (const [x, z, front] of [
-    [-0.92, 1, true],
-    [0.92, 1, true],
-    [-0.92, -1, false],
-    [0.92, -1, false],
+    [-0.98, 1, true],
+    [0.98, 1, true],
+    [-0.98, -1, false],
+    [0.98, -1, false],
   ] as const) {
+    const width = front ? 0.36 : 0.48;
+    const tyre = new THREE.CylinderGeometry(0.42, 0.42, width, 20);
+    tyre.rotateZ(Math.PI / 2);
     const pivot = new THREE.Group();
     pivot.position.set(x, 0.42, z);
-    const wheel = new THREE.Mesh(wheelGeometry, dark);
-    wheel.add(new THREE.Mesh(hubGeometry, paint));
+    const wheel = new THREE.Mesh(tyre, rubber);
+    const hub = new THREE.Mesh(hubGeometry, paint);
+    hub.position.x = Math.sign(x) * (width / 2 + 0.01);
+    wheel.add(hub);
     pivot.add(wheel);
     tilt.add(pivot);
     wheels.push(wheel);
     if (front) steering.push(pivot);
+
+    const reach = Math.abs(x) - width / 2 - 0.3;
+    for (const y of [0.32, 0.52]) box(reach, 0.04, 0.08, carbon, Math.sign(x) * (0.3 + reach / 2), y, z);
   }
 
   car.traverse((object) => {
