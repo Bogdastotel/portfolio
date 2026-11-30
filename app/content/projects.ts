@@ -362,7 +362,7 @@ export const projects: Project[] = [
       challenge:
         "Brava's feed is full-screen vertical video, and every clip in it comes off someone's phone: a job post filmed by an employer, a video answer recorded by a candidate, or a file picked from the gallery. Those sources agree on nothing. iPhones record HDR, in HLG or Dolby Vision, which looks grey and washed out elsewhere unless it is tone-mapped. Clips arrive landscape, square, turned by a rotation flag, or with a second spatial-audio track that ffmpeg cannot decode. Originals run to hundreds of megabytes and go up over mobile connections that drop. People expect what Instagram and TikTok taught them: pick a video, watch the progress, and have it play the same on every phone afterwards.",
       approach:
-        "The app's uploads go straight to storage, not through the API. On the phone the clip is first compressed to the profile the backend outputs (H.264, 1080p, 6 Mbps), then sent to Supabase Storage over the resumable TUS protocol in 6 MB chunks, with the access token re-read before every request so a long upload outlives its session. Completing the upload puts a job on a BullMQ queue in Redis, and a worker runs ffmpeg: it probes the file, tone-maps HDR to SDR, accounts for rotation, maps the one audio track it can decode and normalises everything to 1080×1920. A clip that is not 9:16 gets a blurred copy of itself as the background, with the original centred on top. A clip already in the target profile, which is what the in-app camera and the on-device compressor produce, is remuxed with a stream copy and skips the encode. The poster is saved before processing starts, the files a new video replaces are deleted only once it is in place, a failed job marks the item as failed, and a sweeper clears orphaned originals. The app polls while a video is processing and shows it when the worker is done.",
+        "The app's uploads go straight to storage, not through the API. On the phone the clip is first compressed to the profile the backend outputs (H.264, 1080p, 6 Mbps), then sent to Supabase Storage over the resumable TUS protocol in 6 MB chunks, with the access token re-read before every request so a long upload outlives its session. Completing the upload puts a job on a BullMQ queue in Redis, and a worker runs ffmpeg: it probes the file, tone-maps HDR to SDR, accounts for rotation, maps the one audio track it can decode and normalises everything to 1080×1920. A clip that is not 9:16 gets a blurred copy of itself as the background, with the original centred on top. A clip already in the target profile, which is what the in-app camera and the on-device compressor produce, is remuxed with a stream copy and skips the encode: in a local benchmark on a 30-second clip that took about 0.1 seconds, against 4 seconds for the encode. On the upload side, a minute of 4K 60 fps iPhone video is about 400 MB, and at the 1080p, 6 Mbps target it is about 46 MB. The poster is saved before processing starts, the files a new video replaces are deleted only once it is in place, a failed job marks the item as failed, and a sweeper clears orphaned originals. The app polls while a video is processing and shows it when the worker is done.",
     },
     contributions: [
       "Architecture and stack set up from zero",
@@ -377,7 +377,15 @@ export const projects: Project[] = [
       "Admin dashboard in React with Vite",
       "Supabase for the data layer, with deploys on Railway",
     ],
-    outcomes: [],
+    // 88%: computed, not measured. iOS lists a minute of 4K 60 fps HEVC video at about 400 MB; the app compresses to
+    // 1080p at 6 Mbps plus 128 kbps audio, which is about 46 MB a minute.
+    // 40x: the worker's two ffmpeg commands timed on one 30 s 1080x1920 H.264 clip, on a laptop, 2026-11-30:
+    // re-encode 4.1 s (median of 3), remux 0.1 s (median of 5).
+    outcomes: [
+      { value: "88%", label: "smaller upload for a minute of 4K 60 fps iPhone video, compressed on the phone" },
+      { value: "40×", label: "faster when a clip is remuxed, not re-encoded (local benchmark)" },
+      { value: "3", label: "platforms from one codebase: iOS, Android and web" },
+    ],
     stack: [
       "React Native",
       "Expo",
@@ -443,16 +451,17 @@ export const projects: Project[] = [
       challenge:
         "A Brame game is a small branded web game inside a marketing campaign: a scratch card, a quiz, an advent calendar. It opens on whatever phone or laptop the customer happens to have, so it has to fit any screen and still run smoothly. Every client also wants its own prizes, so what a player can win cannot be written into the game. It has to come from that client's fields in the database.",
       approach:
-        "I designed the interfaces for the games and wrote their logic in vanilla JavaScript, without a framework. The layouts adapt to the screen instead of assuming one size, and I worked on performance so the games stayed responsive. Prizes are read from each client's database fields, so one game can run for different clients with different awards. Next to the games I built the builder dashboard in React.",
+        "I designed the interfaces for more than 10 games and wrote their logic in vanilla JavaScript, without a framework. The layouts adapt to the screen instead of assuming one size, and I worked on performance so the games stayed responsive. Prizes are read from each client's database fields, so one game can run for different clients with different awards. Next to the games I built the builder dashboard in React.",
     },
     contributions: [
       "UI design for the branded games",
-      "Game logic in vanilla JavaScript",
+      "Game logic in vanilla JavaScript for more than 10 branded games",
       "Builder dashboard in React",
       "Responsive layouts and performance work for the games",
       "Prizes customised per client from fields in the database",
     ],
-    outcomes: [],
+    // The count is the author's own estimate.
+    outcomes: [{ value: "10+", label: "branded games built" }],
     stack: ["JavaScript", "React", "Redux", "TypeScript", "Angular", "Node.js", "SASS"],
     links: [{ label: "Website", href: "https://www.brame.io/" }],
     screensNote: "Branded games built on the platform, as shown on brame.io.",
