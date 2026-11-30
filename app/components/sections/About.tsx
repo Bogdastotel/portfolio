@@ -3,9 +3,9 @@ import { profile } from "~/content/profile";
 
 export function About() {
   return (
-    <Section id="about" index="06" label="About" title="Full stack, from the database to the App Store.">
+    <Section id="about" title="Full stack, from the database to the App Store.">
       <div className="grid gap-10 md:grid-cols-[14rem_1fr]">
-        <div className="reveal">
+        <div>
           {profile.photo ? (
             <img
               src={profile.photo}
@@ -23,7 +23,7 @@ export function About() {
           )}
         </div>
 
-        <div className="reveal max-w-2xl space-y-5 text-lg leading-relaxed text-muted">
+        <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-muted">
           {profile.bio.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -36,7 +36,7 @@ export function About() {
           <p className="border-t border-line pt-5 text-base">
             <span className="text-fg">{profile.education.degree}</span>
             <br />
-            {profile.education.school} · {profile.education.period}
+            {profile.education.school}, {profile.education.period}
           </p>
         </div>
       </div>

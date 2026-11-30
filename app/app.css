@@ -1,3 +1,14 @@
+/* Hallmark · checked: 2026-11-30 · genre: editorial (inferred)
+ * floor: 0 FAIL · fixed: 14 (6a, 7b, 26b, 33, 34, 39b, 44d, 48, 49a, 54, 62, 63, 64, 67) · structural: 5 printed (44c, 58, 59, 77, 78)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 49b · two real phrases, two lines at most at 320 · the drive invitation and the LinkedIn recommendations link are the owner's wording */
+/* Hallmark · waive 80 · world-map, a diagram of the real 3D world · the road, the project stations in their tints and the coins are what a visitor drives through */
+/* Hallmark · reworded "Apps in people's hands, and the systems behind them." to "Apps in people’s hands, and the systems behind them." · F1 names the straight apostrophe */
+/* Hallmark · reworded "Hiring, or have something to build? Let's talk." to "Hiring, or have something to build? Let’s talk." · F1 names the straight apostrophe */
+/* Hallmark · answered F20 · seven smaller projects in two columns; the count is the owner's and none is filler */
+/* Hallmark · answered F24 · the play popup floats over a moving 3D scene and needs both its edge and its lift */
+/* Hallmark · dismissed 28a · the About portrait sits six sections down the homepage and is never the largest first paint */
+/* Hallmark · dismissed 49 · the previous and next recommendation labels are screen-reader text on round arrow buttons */
 @import "tailwindcss";
 
 @theme {
@@ -13,6 +24,7 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
+  --color-bezel: var(--bezel);
 }
 
 /* Dark is the default; the toggle sets data-theme="light". */
@@ -26,26 +38,35 @@
   --muted: #909aab;
   --accent: #4ade9f;
   --accent-fg: #06130d;
+
+  /* Fixed in both themes: the phone bezel and the paint on the promo's car and coins. */
+  --bezel: #05070a;
+  --coin: #ffc83d;
+  --car-glass: #9fd8ff;
+  --car-lamp: #fff3c4;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #f7f8fa;
-  --surface: #ffffff;
+  --surface: #fcfdfd;
   --raised: #eef1f5;
   --line: #dce1e8;
   --fg: #10141b;
   --muted: #586172;
   --accent: #0b7a52;
-  --accent-fg: #ffffff;
+  --accent-fg: #f4fbf7;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  scrollbar-color: var(--line) var(--bg);
 }
 
 body {
   @apply bg-bg text-fg font-sans antialiased;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -57,6 +78,10 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 /* The toggle shows the icon for the theme you would switch to. */
@@ -184,14 +209,6 @@ body {
   }
 }
 
-@keyframes promo-ping {
-  75%,
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .promo-car {
     animation: promo-drive 7s linear infinite;
@@ -199,24 +216,30 @@ body {
   .promo-dashes {
     animation: promo-dashes 0.8s linear infinite;
   }
-  .promo-ping {
-    animation: promo-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
 }
 
 /*
  * Selected work: themed doodles that spring out beside the phone when a card
- * is hovered or focused. Loops only run while shown and with motion allowed;
- * touch screens see them at rest, and reduced motion gets a plain fade.
+ * is hovered or focused. They sit faintly at rest and are only tucked away
+ * where a pointer can hover. Loops run while shown and with motion allowed;
+ * reduced motion gets a plain fade.
  */
 .doodle {
   position: absolute;
-  opacity: 0;
-  transform: translate(var(--dx, 0), 12px) scale(0.4);
+  opacity: 0.55;
+  transform: rotate(var(--r, 0deg));
   transition:
     opacity 0.25s ease,
     transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Decoration only: the doodles sit in an aria-hidden layer, so tucking them away hides no content. */
+@media (hover: hover) {
+  [aria-hidden="true"] > .doodle {
+    opacity: 0;
+    transform: translate(var(--dx, 0), 12px) scale(0.4);
+  }
 }
 
 .group:hover .doodle,
@@ -359,12 +382,5 @@ body {
   .group:focus-within .doodle {
     transform: rotate(var(--r, 0deg));
     transition: opacity 0.2s ease;
-  }
-}
-
-@media (hover: none) {
-  .doodle {
-    opacity: 0.55;
-    transform: rotate(var(--r, 0deg));
   }
 }

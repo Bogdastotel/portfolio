@@ -14,7 +14,7 @@ function Card({ item }: { item: Recommendation }) {
       <figcaption className="mt-auto pt-6">
         <span className="block border-t border-line pt-5 font-medium">{item.name}</span>
         <span className="block text-sm text-muted">{item.title}</span>
-        {item.relation && <span className="mt-2 block font-mono text-xs text-muted">{item.relation}</span>}
+        {item.relation && <span className="mt-2 block text-sm text-muted">{item.relation}</span>}
       </figcaption>
     </figure>
   );
@@ -59,7 +59,7 @@ function Carousel({ items }: { items: Recommendation[] }) {
     "grid size-11 place-items-center rounded-full border border-line bg-surface text-fg transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:text-fg";
 
   return (
-    <div className="reveal">
+    <div>
       <ul
         ref={track}
         tabIndex={0}
@@ -94,12 +94,12 @@ export function Recommendations() {
   if (recommendations.length === 0) return null;
 
   return (
-    <Section id="recommendations" index="04" label="Recommendations" title="What it is like to work with me.">
+    <Section id="recommendations" title="What it is like to work with me.">
       {recommendations.length >= 3 ? (
         <Carousel items={recommendations} />
       ) : (
         // One or two quotes fit on screen, so there is nothing to scroll.
-        <ul className={`reveal grid gap-5 ${recommendations.length === 2 ? "md:grid-cols-2" : "max-w-3xl"}`}>
+        <ul className={`grid gap-5 ${recommendations.length === 2 ? "md:grid-cols-2" : "max-w-3xl"}`}>
           {recommendations.map((item) => (
             <li key={item.name + item.quote.slice(0, 24)}>
               <Card item={item} />
@@ -114,7 +114,7 @@ export function Recommendations() {
             href={profile.recommendations}
             target="_blank"
             rel="noreferrer"
-            className="font-mono text-sm text-fg underline decoration-line underline-offset-4 hover:decoration-accent"
+            className="text-sm text-fg underline decoration-line underline-offset-4 hover:decoration-accent"
           >
             Read the full recommendations on LinkedIn ↗
           </a>

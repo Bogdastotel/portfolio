@@ -5,20 +5,23 @@ type Props = {
   className?: string;
   /** Shared view-transition name, so the phone morphs between the card and the case study. */
   transitionName?: string;
+  /** Set on the first phone of a page, which is usually the largest paint. */
+  eager?: boolean;
 };
 
 /** A phone outline holding a screenshot, or tinted placeholder art until one exists. */
-export function PhoneFrame({ name, tint, screenshot, className = "", transitionName }: Props) {
+export function PhoneFrame({ name, tint, screenshot, className = "", transitionName, eager = false }: Props) {
   return (
     <div
-      className={`relative aspect-[9/19] overflow-hidden rounded-[2rem] border-[6px] border-[#05070a] bg-[#05070a] shadow-2xl shadow-black/40 ${transitionName ? "[view-transition-class:phone_phone-detail]" : ""} ${className}`}
+      className={`relative aspect-[9/19] overflow-hidden rounded-[2rem] border-[6px] border-bezel bg-bezel shadow-2xl shadow-black/40 ${transitionName ? "[view-transition-class:phone_phone-detail]" : ""} ${className}`}
       style={transitionName ? { viewTransitionName: transitionName } : undefined}
     >
       {screenshot ? (
         <img
           src={screenshot.src}
           alt={screenshot.alt}
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : undefined}
           className="h-full w-full rounded-[1.6rem] object-cover"
         />
       ) : (

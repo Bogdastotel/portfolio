@@ -9,23 +9,19 @@ const helloMail = `mailto:${profile.email}?subject=${encodeURIComponent("Hello f
 
 export function Contact() {
   return (
-    <Section id="contact" index="07" label="Contact" title="Hiring, or have something to build? Let's talk.">
-      <p className="reveal -mt-4 mb-8 flex items-center gap-2 font-mono text-sm text-muted">
-        <span className="relative flex size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
-          <span className="relative inline-flex size-2 rounded-full bg-accent" />
-        </span>
-        {profile.availability} · based in {profile.location}
+    <Section id="contact" title="Hiring, or have something to build? Let’s talk.">
+      <p className="-mt-4 mb-8 text-sm text-muted">
+        Based in {profile.location}. {profile.availability}.
       </p>
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="reveal flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+        <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 sm:p-8">
           <h3 className="font-display text-xl font-semibold tracking-tight">Hiring?</h3>
           <p className="text-muted">
-            I'm open to full-stack, tech lead and senior React Native roles. The CV has the full history.
+            I’m open to full-stack, tech lead and senior React Native roles. The CV has the full history.
           </p>
           <div className="mt-auto flex flex-wrap gap-3 pt-4">
             <ButtonLink href={profile.cv} download>
-              Download CV ↓
+              Download CV
             </ButtonLink>
             <ButtonLink href={hiringMail} variant="secondary">
               Email me
@@ -38,13 +34,13 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="reveal flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+        <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 sm:p-8">
           <h3 className="font-display text-xl font-semibold tracking-tight">Have a project?</h3>
           <p className="text-muted">
-            Tell me what you're building and where it stands. I'll reply with how I can help and what it would take.
+            Tell me what you’re building and where it stands. I’ll reply with how I can help and what it would take.
           </p>
           <div className="mt-auto flex flex-wrap gap-3 pt-4">
-            <ButtonLink href={projectMail}>Start a conversation →</ButtonLink>
+            <ButtonLink href={projectMail}>Start a conversation</ButtonLink>
           </div>
         </div>
       </div>

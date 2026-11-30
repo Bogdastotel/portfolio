@@ -43,7 +43,7 @@ export const projects: Project[] = [
     company: "Better Collective",
     role: "Senior Software Developer",
     period: "2023 – 2026",
-    platforms: "iOS · Android",
+    platforms: "iOS, Android",
     summary: "Sports betting companion app used by 10M+ people a month.",
     overview:
       "Action Network gives sports bettors one place to follow odds, scores and their own bets. At 10M+ monthly users, every feature has to stay fast and correct while data changes by the second.",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     company: "Knguru Studios",
     role: "Tech Lead",
     period: "2025 – 2026",
-    platforms: "iOS · Android · API",
+    platforms: "iOS, Android, API",
     summary: "Car meetup and event app: find events, see the details and get tickets.",
     overview:
       "DeepDays brings car enthusiasts to meetups and events: each event has its date, location, description and tickets in one place. In the app the car is the profile, and an event is something you apply to with that car. As tech lead I owned the architecture of the mobile app and its backend, and built features across both while leading the team that shipped it.",
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     company: "Better Collective",
     role: "React Native Developer",
     period: "2023 – 2026",
-    platforms: "iOS · Android",
+    platforms: "iOS, Android",
     summary: "A 37% load-time cut, plus sports news apps for two more markets.",
     overview:
       "Svenska Fans is a multi-sport app for the Swedish market. I cut its load time by 37%, and built sports news apps for the Dutch and Polish markets: SoccerNews.nl and Goal.pl.",
@@ -143,9 +143,9 @@ export const projects: Project[] = [
     ],
     stack: ["React Native", "Expo", "TypeScript", "React Query", "JSON:API", "OneSignal", "OneTrust", "Laravel"],
     links: [
-      { label: "Svenska Fans · App Store", href: "https://apps.apple.com/app/id427561174" },
-      { label: "SoccerNews.nl · App Store", href: "https://apps.apple.com/app/id1316409415" },
-      { label: "Goal.pl · App Store", href: "https://apps.apple.com/app/id6670400959" },
+      { label: "Svenska Fans on the App Store", href: "https://apps.apple.com/app/id427561174" },
+      { label: "SoccerNews.nl on the App Store", href: "https://apps.apple.com/app/id1316409415" },
+      { label: "Goal.pl on the App Store", href: "https://apps.apple.com/app/id6670400959" },
     ],
     screenshots: [
       {
@@ -172,7 +172,7 @@ export const projects: Project[] = [
     role: "Full-Stack Developer",
     // REVIEW: shown as the whole Codeus period.
     period: "2021 – 2023",
-    platforms: "iOS · Android · Web · API",
+    platforms: "iOS, Android, Web, API",
     summary: "Norwegian guidance app for couples and parents, on mobile and web.",
     overview:
       "VI Appen gives couples and parents knowledge and guidance for everyday life, with a couple guide and a parent guide. It is live on the App Store and Google Play in Norway only. I worked across the mobile app, the web app and the backend.",
@@ -210,7 +210,7 @@ export const projects: Project[] = [
     company: "Knguru Studios",
     role: "Tech Lead",
     period: "2025 – 2026",
-    platforms: "iOS · Android · Web · API",
+    platforms: "iOS, Android, Web, API",
     summary: "Recipe app built around chefs, with paid subscriptions to each chef.",
     overview:
       "Scoops is a recipe app where people follow chefs and subscribe to their recipes. It is live on the App Store and Google Play in English and German. I led the mobile app, the API, the admin dashboard and the web pages that open recipes in the app.",
@@ -263,7 +263,7 @@ export const projects: Project[] = [
     company: "Knguru Studios",
     role: "Tech Lead",
     period: "2026",
-    platforms: "iOS · Android · Web · API",
+    platforms: "iOS, Android, Web, API",
     summary: "Video-first job matching: swipe through jobs, apply with a video answer.",
     overview:
       "Brava matches job seekers and employers through short video. Job seekers swipe a feed of jobs and apply with a CV, text, voice or video answer; employers post jobs, review applicants and manage their company content. I led the build of the app, the API behind it and the admin dashboard.",
@@ -341,7 +341,7 @@ export const projects: Project[] = [
     role: "Tech Lead",
     // REVIEW: period assumed.
     period: "2025",
-    platforms: "iOS · Android",
+    platforms: "iOS, Android",
     summary: "Audio bedtime stories for children, with a subscription.",
     overview:
       "Bedtime Stories streams narrated bedtime stories for children. Parents can queue stories, save favourites and pick up where they left off. The app is built and ready for release.",
@@ -372,7 +372,7 @@ export const projects: Project[] = [
     role: "Full-Stack Developer",
     // REVIEW: shown as the whole Codeus period.
     period: "2021 – 2023",
-    platforms: "iOS · Android",
+    platforms: "iOS, Android",
     summary: "Coaching app for training and nutrition.",
     overview:
       "MS Fitness is a fitness coaching app covering both training and diet. It gives users meal and recipe choices and works out calories and macronutrients for them. The app is React Native on the front end with a Symfony backend.",
@@ -401,7 +401,7 @@ export const projects: Project[] = [
     role: "Full-Stack Developer",
     // REVIEW: shown as the whole Codeus period.
     period: "2021 – 2023",
-    platforms: "iOS · Android",
+    platforms: "iOS, Android",
     summary: "Building expenses and resident-to-manager communication for housing communities.",
     overview:
       "Troskovi helps residential buildings manage shared expenses and keeps residents in touch with their building manager. Residents can follow costs and report problems with photos. It is built with React Native and Symfony.",
@@ -433,7 +433,7 @@ export const projects: Project[] = [
     role: "Full-Stack Developer",
     // REVIEW: shown as the whole Codeus period.
     period: "2021 – 2023",
-    platforms: "iOS · Android",
+    platforms: "iOS, Android",
     summary: "Recycling rewards: scan a QR code on packaging, earn credit at restaurants.",
     overview:
       "&Repeat encourages recycling of takeaway packaging. Users scan the QR code on the packaging when they return it and get rewarded at participating restaurants.",
@@ -487,7 +487,7 @@ export const projects: Project[] = [
     company: "Knguru Studios",
     role: "Tech Lead, Full Stack Developer",
     period: "2025 – 2026",
-    platforms: "iOS · Android · Web · API",
+    platforms: "iOS, Android, Web, API",
     summary: "Nightclub events app: browse parties, see the details and buy tickets.",
     overview:
       "ClubKit is an events app for nightclubs: guests browse upcoming parties, read the event details and buy tickets. It spans a mobile app, a companion web platform and the API behind both, and my work was scaling it across the full stack.",

@@ -30,13 +30,32 @@ type PadProps = {
   children: React.ReactNode;
 };
 
+/** Drawn arrow for the steering pad; it points right at 0 and turns clockwise. */
+function PadArrow({ turn }: { turn: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="size-6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ transform: `rotate(${turn}deg)` }}
+    >
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
 /** On-screen control for touch devices: held down means the input is on. */
 function PadButton({ label, action, onPress, small = false, children }: PadProps) {
   return (
     <button
       type="button"
       aria-label={label}
-      className={`flex size-14 touch-none select-none items-center justify-center rounded-2xl border border-line bg-surface/85 text-fg backdrop-blur active:bg-accent active:text-accent-fg ${small ? "font-mono text-[0.65rem] uppercase tracking-wider" : "text-xl"}`}
+      className={`flex size-14 touch-none select-none items-center justify-center rounded-2xl border border-line bg-surface/85 text-fg backdrop-blur active:bg-accent active:text-accent-fg ${small ? "text-xs font-medium" : ""}`}
       onPointerDown={() => onPress(action, true)}
       onPointerUp={() => onPress(action, false)}
       onPointerLeave={() => onPress(action, false)}
@@ -208,7 +227,7 @@ export default function Play() {
             bumpers.
           </p>
           {score && (
-            <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted">
+            <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs tabular-nums text-muted">
               <div className="flex gap-1.5">
                 <dt>Coins</dt>
                 <dd className="text-fg">
@@ -229,7 +248,7 @@ export default function Play() {
               </div>
             </dl>
           )}
-          <details className="group mt-3 hidden font-mono text-xs text-muted pointer-fine:block">
+          <details className="group mt-3 hidden text-xs text-muted pointer-fine:block">
             <summary className="flex cursor-pointer list-none items-center gap-1.5 text-fg [&::-webkit-details-marker]:hidden">
               Controls
               <svg
@@ -301,13 +320,13 @@ export default function Play() {
       {status !== "ready" && (
         <div className="absolute inset-0 flex items-center justify-center bg-bg p-6 text-center">
           {status === "loading" ? (
-            <p className="font-mono text-sm text-muted">Loading the world…</p>
+            <p className="text-sm text-muted">Loading the world…</p>
           ) : (
             <div>
               <p className="font-display text-2xl font-semibold tracking-tight">The 3D view could not start here.</p>
               <p className="mt-2 text-muted">This browser or device may not support WebGL.</p>
               <Link to="/#work" className="mt-6 inline-block font-medium text-accent">
-                See the projects as a list →
+                See the projects as a list
               </Link>
             </div>
           )}
@@ -321,8 +340,8 @@ export default function Play() {
         {near && (
           <article className="pointer-events-auto w-full max-w-md rounded-2xl border border-line bg-surface/95 p-5 shadow-2xl backdrop-blur">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-xs text-muted">
-                {near.company} · {near.period}
+              <p className="text-sm text-muted">
+                {near.company}, {near.period}
               </p>
               {near.status && <StatusBadge status={near.status} />}
             </div>
@@ -350,10 +369,10 @@ export default function Play() {
             </PadButton>
             <span />
             <PadButton label="Steer left" action="left" onPress={press}>
-              ←
+              <PadArrow turn={180} />
             </PadButton>
             <PadButton label="Steer right" action="right" onPress={press}>
-              →
+              <PadArrow turn={0} />
             </PadButton>
           </div>
           <div className="pointer-events-auto grid grid-cols-2 gap-3">
@@ -364,10 +383,10 @@ export default function Play() {
               Boost
             </PadButton>
             <PadButton label="Reverse" action="down" onPress={press}>
-              ↓
+              <PadArrow turn={90} />
             </PadButton>
             <PadButton label="Accelerate" action="up" onPress={press}>
-              ↑
+              <PadArrow turn={270} />
             </PadButton>
           </div>
         </div>

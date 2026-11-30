@@ -34,21 +34,18 @@ export default function Work({ params }: Route.ComponentProps) {
   return (
     <article className="mx-auto max-w-6xl px-5 pb-24 pt-12 sm:px-8 sm:pt-16">
       {fromPlay ? (
-        <Link to="/play" className="font-mono text-xs text-muted transition-colors hover:text-fg">
+        <Link to="/play" className="text-sm text-muted transition-colors hover:text-fg">
           ← Back to playground
         </Link>
       ) : (
-        <Link to="/#work" viewTransition className="font-mono text-xs text-muted transition-colors hover:text-fg">
+        <Link to="/#work" viewTransition className="text-sm text-muted transition-colors hover:text-fg">
           ← All work
         </Link>
       )}
 
       <header className="mt-8 grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-12">
         <div className="lg:self-center">
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="font-mono text-xs uppercase tracking-widest text-accent">Case study</p>
-            {project.status && <StatusBadge status={project.status} />}
-          </div>
+          {project.status && <StatusBadge status={project.status} />}
           <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             {project.name}
           </h1>
@@ -66,7 +63,7 @@ export default function Work({ params }: Route.ComponentProps) {
           <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
             {facts.map((fact) => (
               <div key={fact.label} className="bg-surface p-5">
-                <dt className="font-mono text-xs text-muted">{fact.label}</dt>
+                <dt className="text-sm text-muted">{fact.label}</dt>
                 <dd className="mt-2 font-medium">{fact.value}</dd>
               </div>
             ))}
@@ -83,6 +80,7 @@ export default function Work({ params }: Route.ComponentProps) {
               tint={project.tint}
               screenshot={project.screenshots[0]}
               transitionName={`phone-${project.slug}`}
+              eager
               className="relative w-44 transition-transform duration-300 group-hover:-translate-y-2"
             />
           </div>
@@ -107,13 +105,13 @@ export default function Work({ params }: Route.ComponentProps) {
 
           {project.story && (
             <section aria-labelledby="challenge" className="grid gap-10 sm:grid-cols-2">
-              <div className="reveal">
+              <div>
                 <h2 id="challenge" className="font-display text-2xl font-semibold tracking-tight">
                   The challenge
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted">{project.story.challenge}</p>
               </div>
-              <div className="reveal">
+              <div>
                 <h2 className="font-display text-2xl font-semibold tracking-tight">My approach</h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted">{project.story.approach}</p>
               </div>
@@ -125,12 +123,9 @@ export default function Work({ params }: Route.ComponentProps) {
               What I worked on
             </h2>
             <ol className="mt-6 divide-y divide-line border-y border-line">
-              {project.contributions.map((item, i) => (
-                <li key={item} className="reveal flex gap-5 py-4">
-                  <span className="font-mono text-xs leading-7 text-accent" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-lg">{item}</span>
+              {project.contributions.map((item) => (
+                <li key={item} className="py-4 text-lg">
+                  {item}
                 </li>
               ))}
             </ol>
@@ -143,7 +138,7 @@ export default function Work({ params }: Route.ComponentProps) {
               </h2>
               <ul className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3">
                 {project.screenshots.map((shot) => (
-                  <li key={shot.src} className="reveal">
+                  <li key={shot.src}>
                     <PhoneFrame name={project.name} tint={project.tint} screenshot={shot} />
                   </li>
                 ))}
@@ -155,7 +150,7 @@ export default function Work({ params }: Route.ComponentProps) {
         <aside className="space-y-10">
           {project.outcomes.length > 0 && (
             <section aria-labelledby="outcomes">
-              <h2 id="outcomes" className="font-mono text-xs uppercase tracking-widest text-muted">
+              <h2 id="outcomes" className="font-display text-lg font-semibold tracking-tight">
                 Results
               </h2>
               <dl className="mt-4 space-y-4">
@@ -173,7 +168,7 @@ export default function Work({ params }: Route.ComponentProps) {
           )}
 
           <section aria-labelledby="stack">
-            <h2 id="stack" className="font-mono text-xs uppercase tracking-widest text-muted">
+            <h2 id="stack" className="font-display text-lg font-semibold tracking-tight">
               Stack
             </h2>
             <div className="mt-4">
@@ -184,14 +179,14 @@ export default function Work({ params }: Route.ComponentProps) {
       </div>
 
       <nav aria-label="Next case study" className="mt-20 border-t border-line pt-10">
-        <p className="font-mono text-xs text-muted">Next project</p>
+        <p className="text-sm text-muted">Next project</p>
         <Link
           to={`/work/${next.slug}`}
           state={fromPlay ? { from: "play" } : undefined}
           viewTransition
-          className="mt-3 inline-block font-display text-3xl font-semibold tracking-tight transition-colors hover:text-accent sm:text-4xl"
+          className="mt-3 inline-block font-display text-xl font-semibold tracking-tight underline decoration-line decoration-2 underline-offset-8 transition-colors hover:text-accent hover:decoration-accent min-[375px]:text-2xl sm:text-4xl"
         >
-          {next.name} →
+          {next.name}
         </Link>
       </nav>
     </article>

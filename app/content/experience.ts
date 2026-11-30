@@ -30,7 +30,7 @@ export const experience: Job[] = [
   },
   {
     company: "Better Collective",
-    title: "Senior Software Developer · React Native Developer",
+    title: "Senior Software Developer, React Native Developer",
     place: "Niš, Serbia",
     period: "08/2023 – 11/2026",
     points: [

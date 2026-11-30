@@ -1,4 +1,6 @@
 build
 .react-router
 .agents
+.claude
+.hallmark
 pnpm-lock.yaml

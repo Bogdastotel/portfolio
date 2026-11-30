@@ -27,7 +27,7 @@ const accent = { ...line, stroke: "var(--tint)" } as const;
 
 function Svg({ children }: { children: ReactNode }) {
   return (
-    <svg viewBox="0 0 48 48" width="100%" height="100%" overflow="visible">
+    <svg aria-hidden="true" viewBox="0 0 48 48" width="100%" height="100%" overflow="visible">
       {children}
     </svg>
   );

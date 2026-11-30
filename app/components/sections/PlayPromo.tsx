@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { featuredProjects } from "~/content/projects";
 
-/** The road the little car follows, in the illustration's own 320 × 170 units. */
+/** The road the little car follows, in the map's own 320 × 170 units. */
 const ROAD = "M -30 128 C 50 128, 78 52, 160 52 S 262 118, 350 92";
 
 const stations = [
@@ -25,23 +25,10 @@ export function PlayPromo() {
       aria-labelledby="play-promo-title"
       className="group relative mt-12 grid overflow-hidden rounded-3xl border border-accent/40 bg-surface transition-colors hover:border-accent md:grid-cols-[1fr_22rem]"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_20rem_at_100%_0%,var(--accent),transparent_70%)] opacity-15"
-      />
-
-      {/* `isolate` lifts the text above the glow without trapping the link's stretched hit area inside this column. */}
-      <div className="isolate p-6 sm:p-8">
-        <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent">
-          <span aria-hidden="true" className="relative flex size-2">
-            <span className="promo-ping absolute inline-flex size-full rounded-full bg-accent opacity-60" />
-            <span className="relative inline-flex size-2 rounded-full bg-accent" />
-          </span>
-          Interactive · 3D
-        </p>
+      <div className="p-6 sm:p-8">
         <h2
           id="play-promo-title"
-          className="mt-4 font-display text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
+          className="font-display text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
         >
           <Link to="/play" className="after:absolute after:inset-0">
             Take my portfolio for a drive.
@@ -56,9 +43,9 @@ export function PlayPromo() {
             aria-hidden="true"
             className="pointer-events-none inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-accent-fg transition-transform group-hover:translate-x-1"
           >
-            Start driving →
+            Start driving
           </span>
-          <span className="font-mono text-xs text-muted">Keyboard or touch · sound optional</span>
+          <span className="text-sm text-muted">Keyboard or touch, sound optional</span>
         </p>
       </div>
 
@@ -66,7 +53,11 @@ export function PlayPromo() {
         aria-hidden="true"
         className="pointer-events-none relative min-h-40 border-t border-line bg-raised md:border-l md:border-t-0"
       >
-        <svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
+        <svg
+          viewBox="0 0 320 170"
+          preserveAspectRatio="xMidYMid slice"
+          className="world-map absolute inset-0 size-full"
+        >
           <path d={ROAD} fill="none" stroke="var(--line)" strokeWidth="26" strokeLinecap="round" />
           <path
             d={ROAD}
@@ -83,21 +74,21 @@ export function PlayPromo() {
             return (
               <g key={i} transform={`translate(${station.x} ${station.y})`}>
                 <ellipse cx="9" cy="33" rx="15" ry="5" fill={deep} />
-                <rect width="18" height="32" rx="4" fill="#0c0f14" />
+                <rect width="18" height="32" rx="4" fill="var(--bezel)" />
                 <rect x="2" y="2" width="14" height="28" rx="2.5" fill={light} />
               </g>
             );
           })}
 
           {coins.map((coin, i) => (
-            <circle key={i} cx={coin.x} cy={coin.y} r="3.2" fill="#ffc83d" />
+            <circle key={i} cx={coin.x} cy={coin.y} r="3.2" fill="var(--coin)" />
           ))}
 
           <g className="promo-car" style={{ offsetPath: `path("${ROAD}")` }}>
             <rect x="-13" y="-7.5" width="26" height="15" rx="4" fill="var(--accent)" />
-            <rect x="-6" y="-5.5" width="10" height="11" rx="2.5" fill="#9fd8ff" />
-            <rect x="11" y="-6" width="2.5" height="3.5" rx="1" fill="#fff3c4" />
-            <rect x="11" y="2.5" width="2.5" height="3.5" rx="1" fill="#fff3c4" />
+            <rect x="-6" y="-5.5" width="10" height="11" rx="2.5" fill="var(--car-glass)" />
+            <rect x="11" y="-6" width="2.5" height="3.5" rx="1" fill="var(--car-lamp)" />
+            <rect x="11" y="2.5" width="2.5" height="3.5" rx="1" fill="var(--car-lamp)" />
           </g>
         </svg>
       </div>

@@ -3,7 +3,7 @@ export const profile = {
   initials: "NB",
   roles: ["Senior Full Stack Developer", "Tech Lead", "React Native"],
   location: "Niš, Serbia",
-  availability: "Open to full-time roles and freelance projects · Remote, hybrid or on-site",
+  availability: "Open to full-time roles and freelance projects, remote, hybrid or on-site",
   email: "nikola91bogdanovic@gmail.com",
   github: "https://github.com/Bogdastotel",
   linkedin: "https://www.linkedin.com/in/nikola-bogdanovic-082752177/",

@@ -9,7 +9,7 @@ import { featuredProjects, moreProjects } from "~/content/projects";
 
 export function Work() {
   return (
-    <Section id="work" index="01" label="Selected work" title="Apps in people's hands, and the systems behind them.">
+    <Section id="work" title="Apps in people’s hands, and the systems behind them.">
       <ul className="grid gap-6 md:grid-cols-2">
         {featuredProjects.map((project) => (
           <li key={project.slug} className="reveal">
@@ -35,13 +35,13 @@ export function Work() {
               </div>
 
               <div className="flex flex-1 flex-col gap-4 p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-mono text-xs text-muted">
-                    {project.company} · {project.role}
+                <div className="flex min-h-7 flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm text-muted">
+                    {project.company}, {project.role}
                   </p>
                   {project.status && <StatusBadge status={project.status} />}
                 </div>
-                <h3 className="font-display text-2xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-balance">
                   <Link to={`/work/${project.slug}`} viewTransition className="after:absolute after:inset-0">
                     {project.name}
                   </Link>
@@ -51,7 +51,7 @@ export function Work() {
                   <TagList items={project.stack.slice(0, 4)} label={`${project.name} tech stack`} />
                 </div>
                 <p className="text-sm font-medium text-accent" aria-hidden="true">
-                  Read case study →
+                  Read case study
                 </p>
               </div>
             </article>
@@ -61,14 +61,14 @@ export function Work() {
 
       {moreProjects.length > 0 && (
         <div className="mt-16">
-          <h3 className="font-mono text-xs uppercase tracking-widest text-muted">More work</h3>
+          <h3 className="font-display text-xl font-semibold tracking-tight">More work</h3>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {moreProjects.map((project) => (
-              <li key={project.slug} className="reveal">
+              <li key={project.slug}>
                 <article className="relative flex h-full flex-col gap-3 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-muted">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-mono text-xs text-muted">
-                      {project.company} · {project.period}
+                  <div className="flex min-h-7 flex-wrap items-center justify-between gap-2">
+                    <p className="text-sm text-muted">
+                      {project.company}, {project.period}
                     </p>
                     {project.status && <StatusBadge status={project.status} />}
                   </div>
