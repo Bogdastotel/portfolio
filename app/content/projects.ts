@@ -198,6 +198,81 @@ export const projects: Project[] = [
     tint: ["#f2b632", "#3f2c05"],
   },
   {
+    slug: "deepdays",
+    name: "DeepDays",
+    company: "Knguru Studios",
+    role: "Tech Lead",
+    period: "2025 – 2026",
+    platforms: "iOS, Android, API",
+    summary: "Car meetup and event app: a garage for your car, event applications, tickets and car voting.",
+    overview:
+      "DeepDays brings car enthusiasts to meetups and events: each event has its date, location, description and tickets in one place. In the app the car is the profile, and an event is something you apply to with that car. As tech lead I owned the architecture of the mobile app and its backend, and built features across both while leading the team that shipped it.",
+    story: {
+      challenge:
+        "DeepDays already had accounts and events on the web. The app had to put the car at the centre of that: photos and specs, a 3D model on the home screen, an application to take that car to an event, then tickets, a pass, and a QR sticker that opens the right car when someone scans it. Sign-in, share links and sticker scans all land in the same app, including when it is closed and when the link is opened inside a browser that never hands off a universal link. The garage, the application and the ticket describe the same car, so a wrong link or a half-filled profile is obvious straight away.",
+      approach:
+        "I owned the architecture of the Expo app and the API behind it, and shipped the car, application and ticket flows with a team of four. Sign-in links a phone number to an existing DeepDays account, with email magic links through my.deepdays.de and Apple sign-in beside it. Cold-start links are resolved before the main navigator mounts, and a custom deepdays:// scheme covers in-app browsers where the https link does not open the app. Adding a car sends the photos to a suggest endpoint, so model, modifications and horsepower come back filled in and the owner corrects whatever was off. The 3D car runs as a model-viewer scene in a WebView; on the home screen the page keeps the scroll and turns the model itself. Tickets are paid with Stripe, including Apple Pay and Google Pay, and the same ticket is added to Apple Wallet or Google Wallet. Around that core I built the voting games, cars for sale with saved searches and a buyer chat, the map of events and partner shops, and the app in English, German and Czech. Long lists moved to LegendList, and the Android build shrank with R8 and a trimmed bundle. Alongside the features I kept the architecture calls and the reviews.",
+    },
+    contributions: [
+      "Architecture and feature development for the React Native (Expo) app",
+      "REST API design and development with NestJS and Express.js",
+      "Architecture decisions, code reviews and mentoring for a team of 4",
+      "Car garage: details filled in from photos by AI, and a generated 3D model of the car",
+      "Event applications, tickets with time slots, ticket transfer and Apple and Google Wallet passes",
+      "Stripe checkout with promo codes, shipped physical tickets and the organiser's currency",
+      "Car voting games with a swipe deck and leaderboards",
+      "Cars for sale: listings, search with saved searches and a buyer-to-seller chat",
+      "Deep links for cars, QR stickers and push notifications, including from a cold start",
+      "English, German and Czech, with a script that keeps the translation catalogues in sync",
+      "Performance work: lists moved to LegendList, a smaller JS bundle and a smaller Android build",
+      "AI-assisted workflows for API scaffolding, test generation and refactors",
+    ],
+    // Google Play lists 5K+ downloads (read on 2026-11-30).
+    outcomes: [
+      { value: "5K+", label: "downloads on Google Play" },
+      { value: "4", label: "developers led" },
+      { value: "3", label: "languages: English, German and Czech" },
+    ],
+    stack: ["React Native", "Expo", "NestJS", "Express.js", "MongoDB", "Supabase", "Stripe"],
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/deepdays/id6742156826" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.clubkit.deepdays" },
+    ],
+    screenshots: [
+      {
+        src: "/images/projects/deepdays/event.jpg",
+        alt: "DeepDays event screen for a car meetup in Italy, with date, location, description and tickets",
+      },
+      {
+        src: "/images/projects/deepdays/store-all-meetups.jpg",
+        alt: "App Store panel, in German: every car meetup in one app, above the DeepDays home screen with a featured event",
+        store: true,
+      },
+      {
+        src: "/images/projects/deepdays/store-weekly.jpg",
+        alt: "App Store panel, in German: updated weekly, with the DeepDays home and calendar tabs",
+        store: true,
+      },
+      {
+        src: "/images/projects/deepdays/store-event.jpg",
+        alt: "App Store panel, in German: all the details at a glance, above a DeepDays event page with date, place and description",
+        store: true,
+      },
+      {
+        src: "/images/projects/deepdays/store-favorites.jpg",
+        alt: "App Store panel, in German: save your favourites, with a DeepDays event card and its heart button",
+        store: true,
+      },
+      {
+        src: "/images/projects/deepdays/store-onboarding.jpg",
+        alt: "App Store panel, in German: no registration needed, above the DeepDays welcome screen for finding car meetups and events",
+        store: true,
+      },
+    ],
+    featured: true,
+    tint: ["#e2553d", "#3d120b"],
+  },
+  {
     slug: "scoops",
     name: "Scoops",
     company: "Knguru Studios",
@@ -272,65 +347,6 @@ export const projects: Project[] = [
     status: "Live",
     featured: true,
     tint: ["#ff7a59", "#45160a"],
-  },
-  {
-    slug: "deepdays",
-    name: "DeepDays",
-    company: "Knguru Studios",
-    role: "Tech Lead",
-    period: "2025 – 2026",
-    platforms: "iOS, Android, API",
-    summary: "Car meetup and event app: find events, see the details and get tickets.",
-    overview:
-      "DeepDays brings car enthusiasts to meetups and events: each event has its date, location, description and tickets in one place. In the app the car is the profile, and an event is something you apply to with that car. As tech lead I owned the architecture of the mobile app and its backend, and built features across both while leading the team that shipped it.",
-    story: {
-      challenge:
-        "DeepDays already had accounts and events on the web. The app had to put the car at the centre of that: photos and specs, a 3D model on the home screen, an application to take that car to an event, then tickets, a pass, and a QR sticker that opens the right car when someone scans it. Sign-in, share links and sticker scans all land in the same app, including when it is closed and when the link is opened inside a browser that never hands off a universal link. The garage, the application and the ticket describe the same car, so a wrong link or a half-filled profile is obvious straight away.",
-      approach:
-        "I owned the architecture of the Expo app and the API behind it, and shipped the car, application and ticket flows with a team of four. Sign-in links a phone number to an existing DeepDays account, with email magic links through my.deepdays.de and Apple sign-in beside it. Cold-start links are resolved before the main navigator mounts, and a custom deepdays:// scheme covers in-app browsers where the https link does not open the app. Adding a car sends the photos to a suggest endpoint, so model, modifications and horsepower come back filled in and the owner corrects whatever was off. The 3D car runs as a model-viewer scene in a WebView; on the home screen the page keeps the scroll and turns the model itself. Tickets are paid with Stripe, including Apple Pay and Google Pay, and the same ticket is added to Apple Wallet or Google Wallet. Alongside the features I kept the architecture calls, the reviews and the AI-assisted workflow for API scaffolding and refactors.",
-    },
-    contributions: [
-      "Architecture and feature development for the React Native (Expo) app",
-      "REST API design and development with NestJS and Express.js",
-      "Architecture decisions, code reviews and mentoring for a team of 4",
-      "AI-assisted workflows for API scaffolding, test generation and refactors",
-    ],
-    outcomes: [{ value: "4", label: "developers led" }],
-    stack: ["React Native", "Expo", "NestJS", "Express.js", "MongoDB", "Supabase"],
-    links: [{ label: "App Store", href: "https://apps.apple.com/us/app/deepdays/id6742156826" }],
-    screenshots: [
-      {
-        src: "/images/projects/deepdays/event.jpg",
-        alt: "DeepDays event screen for a car meetup in Italy, with date, location, description and tickets",
-      },
-      {
-        src: "/images/projects/deepdays/store-all-meetups.jpg",
-        alt: "App Store panel, in German: every car meetup in one app, above the DeepDays home screen with a featured event",
-        store: true,
-      },
-      {
-        src: "/images/projects/deepdays/store-weekly.jpg",
-        alt: "App Store panel, in German: updated weekly, with the DeepDays home and calendar tabs",
-        store: true,
-      },
-      {
-        src: "/images/projects/deepdays/store-event.jpg",
-        alt: "App Store panel, in German: all the details at a glance, above a DeepDays event page with date, place and description",
-        store: true,
-      },
-      {
-        src: "/images/projects/deepdays/store-favorites.jpg",
-        alt: "App Store panel, in German: save your favourites, with a DeepDays event card and its heart button",
-        store: true,
-      },
-      {
-        src: "/images/projects/deepdays/store-onboarding.jpg",
-        alt: "App Store panel, in German: no registration needed, above the DeepDays welcome screen for finding car meetups and events",
-        store: true,
-      },
-    ],
-    featured: true,
-    tint: ["#e2553d", "#3d120b"],
   },
   {
     slug: "brava",
