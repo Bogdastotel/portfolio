@@ -26,6 +26,8 @@ export type Progress = {
 
 export type World = {
   input: WorldInput;
+  /** Proportional steering for the touch wheel, added to the keys: 1 is full left, -1 full right. */
+  setSteer: (amount: number) => void;
   /** A snapshot of the car's position and the score, to hand back to `createWorld` later. */
   save: () => Progress;
   reset: () => void;
@@ -1380,6 +1382,7 @@ export function createWorld(
   // --------------------------------------------------------------- driving
 
   const input: WorldInput = { up: false, down: false, left: false, right: false, brake: false };
+  let steerAxis = 0;
   // The camera sits to the south, so the car starts facing north, away from it.
   const START_HEADING = Math.PI;
   const car = {
@@ -1565,7 +1568,7 @@ export function createWorld(
     clock += dt;
     const grounded = !car.airborne;
     const throttle = (input.up ? 1 : 0) - (input.down ? 1 : 0);
-    const turn = (input.left ? 1 : 0) - (input.right ? 1 : 0);
+    const turn = THREE.MathUtils.clamp((input.left ? 1 : 0) - (input.right ? 1 : 0) + steerAxis, -1, 1);
 
     if (grounded) {
       if (input.brake) {
@@ -2087,6 +2090,7 @@ export function createWorld(
 
   function releaseAll() {
     for (const key of Object.keys(input) as (keyof WorldInput)[]) input[key] = false;
+    steerAxis = 0;
   }
 
   window.addEventListener("keydown", onKeyDown);
@@ -2138,5 +2142,19 @@ export function createWorld(
   // Development only: lets tests place the car without driving there.
   if (import.meta.env.DEV) Object.assign(window, { __play: { car, zones, at } });
 
-  return { input, save, reset, horn: sound.horn, boost, setMuted: sound.setMuted, setMusic: sound.setMusic, dispose };
+  function setSteer(amount: number) {
+    steerAxis = THREE.MathUtils.clamp(amount, -1, 1);
+  }
+
+  return {
+    input,
+    setSteer,
+    save,
+    reset,
+    horn: sound.horn,
+    boost,
+    setMuted: sound.setMuted,
+    setMusic: sound.setMusic,
+    dispose,
+  };
 }

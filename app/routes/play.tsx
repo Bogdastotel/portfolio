@@ -67,6 +67,69 @@ function PadButton({ label, action, onPress, small = false, children }: PadProps
   );
 }
 
+/** How far the thumb travels sideways, in pixels, to reach full lock. */
+const WHEEL_TRAVEL = 48;
+
+/** Touch steering: drag sideways on the wheel, and let go to centre it. 1 is full left, -1 full right. */
+function SteeringWheel({ onSteer }: { onSteer: (amount: number) => void }) {
+  const drag = useRef<{ id: number; x: number } | null>(null);
+  const [amount, setAmount] = useState(0);
+  const [held, setHeld] = useState(false);
+
+  function steer(value: number) {
+    setAmount(value);
+    onSteer(value);
+  }
+
+  function release(event: React.PointerEvent) {
+    if (drag.current?.id !== event.pointerId) return;
+    drag.current = null;
+    setHeld(false);
+    steer(0);
+  }
+
+  return (
+    <div
+      role="slider"
+      aria-label="Steering"
+      aria-valuemin={-100}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(-amount * 100)}
+      className="size-28 touch-none select-none rounded-full border border-line bg-surface/85 text-fg backdrop-blur"
+      onPointerDown={(event) => {
+        if (drag.current) return;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        drag.current = { id: event.pointerId, x: event.clientX };
+        setHeld(true);
+      }}
+      onPointerMove={(event) => {
+        const start = drag.current;
+        if (start?.id !== event.pointerId) return;
+        steer(Math.max(-1, Math.min(1, (start.x - event.clientX) / WHEEL_TRAVEL)));
+      }}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onLostPointerCapture={release}
+      onContextMenu={(event) => event.preventDefault()}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 100 100"
+        className={`pointer-events-none size-full ${held ? "" : "transition-transform duration-200"}`}
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        style={{ transform: `rotate(${-amount * 90}deg)` }}
+      >
+        <circle cx="50" cy="50" r="38" strokeWidth="7" />
+        <path d="M14 50h26M60 50h26M50 60v26" strokeWidth="6" />
+        <circle cx="50" cy="50" r="10" fill="currentColor" stroke="none" />
+        <path d="M50 8v8" strokeWidth="5" className="stroke-accent" />
+      </svg>
+    </div>
+  );
+}
+
 /**
  * Where the visitor got to, kept for as long as the browser tab stays open, so coming back from a case study (or
  * reloading) carries on instead of starting over.
@@ -335,22 +398,22 @@ export default function Play() {
 
       <div
         aria-live="polite"
-        className="pointer-events-none absolute inset-x-0 bottom-8 flex justify-center px-4 pointer-coarse:bottom-40"
+        className="pointer-events-none absolute inset-x-0 bottom-8 flex justify-center px-4 pointer-coarse:bottom-48"
       >
         {near && (
-          <article className="pointer-events-auto w-full max-w-md rounded-2xl border border-line bg-surface/95 p-5 shadow-2xl backdrop-blur">
+          <article className="pointer-events-auto w-full max-w-md rounded-2xl border border-line bg-surface/95 p-3 shadow-2xl backdrop-blur sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm text-muted">
+              <p className="text-xs text-muted sm:text-sm">
                 {near.company}, {near.period}
               </p>
               {near.status && <StatusBadge status={near.status} />}
             </div>
-            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight">{near.name}</h2>
-            <p className="mt-1 text-sm text-muted">{near.summary}</p>
+            <h2 className="mt-1 font-display text-lg font-semibold tracking-tight sm:mt-2 sm:text-2xl">{near.name}</h2>
+            <p className="mt-1 hidden text-sm text-muted sm:block">{near.summary}</p>
             <Link
               to={`/work/${near.slug}`}
               state={{ from: "play" }}
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+              className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm sm:mt-4 font-medium text-accent-fg transition-opacity hover:opacity-90"
             >
               Open case study
               <kbd className="hidden rounded border border-accent-fg/30 px-1.5 font-mono text-xs pointer-fine:inline">
@@ -363,17 +426,17 @@ export default function Play() {
 
       {status === "ready" && (
         <div className="pointer-events-none absolute inset-x-0 bottom-4 hidden items-end justify-between px-4 pointer-coarse:flex">
-          <div className="pointer-events-auto grid grid-cols-2 gap-3">
-            <PadButton label="Back to start" small action="reset" onPress={press}>
+          <div className="pointer-events-auto flex flex-col items-start gap-2">
+            <button
+              type="button"
+              aria-label="Back to start"
+              className="touch-none select-none rounded-full border border-line bg-surface/85 px-4 py-2 text-xs font-medium text-fg backdrop-blur active:bg-accent active:text-accent-fg"
+              onPointerDown={() => press("reset", true)}
+              onContextMenu={(event) => event.preventDefault()}
+            >
               Reset
-            </PadButton>
-            <span />
-            <PadButton label="Steer left" action="left" onPress={press}>
-              <PadArrow turn={180} />
-            </PadButton>
-            <PadButton label="Steer right" action="right" onPress={press}>
-              <PadArrow turn={0} />
-            </PadButton>
+            </button>
+            <SteeringWheel onSteer={(amount) => world.current?.setSteer(amount)} />
           </div>
           <div className="pointer-events-auto grid grid-cols-2 gap-3">
             <PadButton label="Horn" small action="horn" onPress={press}>
