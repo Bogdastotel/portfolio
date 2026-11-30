@@ -7,7 +7,7 @@ export function Skills() {
     <Section id="skills" title="The tools I reach for.">
       <dl className="divide-y divide-line border-y border-line">
         {skills.map((skill) => (
-          <div key={skill.group} className="grid gap-3 py-5 md:grid-cols-[14rem_1fr] md:gap-10">
+          <div key={skill.group} className="reveal grid gap-3 py-5 md:grid-cols-[14rem_1fr] md:gap-10">
             <dt className="font-display font-semibold">{skill.group}</dt>
             <dd>
               <TagList items={skill.items} label={`${skill.group} skills`} />

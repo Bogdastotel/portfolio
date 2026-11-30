@@ -1,11 +1,12 @@
 import { Section } from "~/components/ui/Section";
+import { Signature } from "~/components/ui/Signature";
 import { profile } from "~/content/profile";
 
 export function About() {
   return (
     <Section id="about" title="Full stack, from the database to the App Store.">
       <div className="grid gap-10 md:grid-cols-[14rem_1fr]">
-        <div>
+        <div className="reveal">
           {profile.photo ? (
             <img
               src={profile.photo}
@@ -27,7 +28,8 @@ export function About() {
           {profile.bio.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <figure className="border-l-2 border-accent pl-5">
+          <Signature className="w-72 max-w-full text-fg sm:w-96" />
+          <figure className="reveal border-l-2 border-accent pl-5">
             <blockquote className="font-display text-xl leading-snug text-fg">“{profile.quote.text}”</blockquote>
             <figcaption className="mt-3 text-sm">
               {profile.quote.author}, <cite>{profile.quote.source}</cite>

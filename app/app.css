@@ -107,11 +107,72 @@ button:disabled {
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    /* --i (0, 1, ...) starts a neighbour a little later, so a row of cards arrives one after another. */
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 40%;
+      animation-range: entry calc(var(--i, 0) * 12%) entry calc(40% + var(--i, 0) * 12%);
     }
+  }
+}
+
+/* An underline that draws itself under a text link, on its own hover or its card's. */
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  padding-bottom: 2px;
+  transition:
+    background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.15s ease;
+}
+
+.link-draw:hover,
+.link-draw:focus-visible,
+.group:hover .link-draw,
+.group:focus-within .link-draw {
+  background-size: 100% 1px;
+}
+
+/*
+ * The handwritten name in About. Each stroke is drawn by length: the dash is a
+ * little longer than the path, so the round cap of a hidden stroke stays hidden.
+ * Without JavaScript or with reduced motion the finished signature simply shows.
+ */
+.signature {
+  display: block;
+  overflow: visible;
+}
+
+.signature path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1.1;
+  stroke-dashoffset: 0;
+}
+
+@keyframes signature-draw {
+  from {
+    stroke-dashoffset: 1.15;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signature[data-draw="armed"] path {
+    stroke-dashoffset: 1.15;
+  }
+  .signature[data-draw="go"] path {
+    animation: signature-draw var(--d) cubic-bezier(0.2, 0.2, 0.8, 0.9) var(--at) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-draw {
+    transition: none;
   }
 }
 

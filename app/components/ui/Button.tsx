@@ -3,7 +3,7 @@ import { Link } from "react-router";
 type Variant = "primary" | "secondary";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors";
+  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-[color,background-color,border-color,opacity,scale] duration-200 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100";
 
 const variants: Record<Variant, string> = {
   primary: "bg-accent text-accent-fg hover:opacity-90",

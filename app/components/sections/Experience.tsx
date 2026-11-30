@@ -8,7 +8,7 @@ export function Experience() {
     <Section id="experience" title="Seven years, from frontend developer to tech lead.">
       <ol className="divide-y divide-line border-y border-line">
         {experience.map((job) => (
-          <li key={job.company} className="grid gap-4 py-8 md:grid-cols-[14rem_1fr] md:gap-10">
+          <li key={job.company} className="reveal grid gap-4 py-8 md:grid-cols-[14rem_1fr] md:gap-10">
             <div>
               <p className="text-sm text-muted">{job.period}</p>
               <p className="mt-2 text-sm text-muted">{job.place}</p>

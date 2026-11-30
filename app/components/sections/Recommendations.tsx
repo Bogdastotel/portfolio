@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-
+import { Carousel } from "~/components/ui/Carousel";
 import { Section } from "~/components/ui/Section";
 import { profile } from "~/content/profile";
 import { recommendations, type Recommendation } from "~/content/recommendations";
@@ -20,83 +19,22 @@ function Card({ item }: { item: Recommendation }) {
   );
 }
 
-/** Three or more quotes: a row that moves by swipe, trackpad, arrow keys or the buttons. It never moves by itself. */
-function Carousel({ items }: { items: Recommendation[] }) {
-  const track = useRef<HTMLUListElement>(null);
-  const [current, setCurrent] = useState(0);
-  const [atEnd, setAtEnd] = useState(false);
-
-  // Distance between the left edges of two neighbouring cards.
-  const step = () => {
-    const cards = track.current?.children;
-    if (!cards || cards.length < 2) return 0;
-    return (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft;
-  };
-
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    const update = () => {
-      const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
-      setAtEnd(end);
-      setCurrent(end ? items.length - 1 : Math.round(el.scrollLeft / (step() || 1)));
-    };
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      el.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [items.length]);
-
-  const move = (direction: 1 | -1) => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    track.current?.scrollBy({ left: direction * step(), behavior: reduced ? "auto" : "smooth" });
-  };
-
-  const button =
-    "grid size-11 place-items-center rounded-full border border-line bg-surface text-fg transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:text-fg";
-
-  return (
-    <div>
-      <ul
-        ref={track}
-        tabIndex={0}
-        aria-label="Recommendations"
-        // The trailing spacer lets the last card scroll all the way to the left edge, so every card gets its own stop.
-        className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 [&::-webkit-scrollbar]:hidden after:w-[calc(12%-1.25rem)] after:shrink-0 after:content-[''] sm:after:w-[calc(100%-35.25rem)]"
-      >
-        {items.map((item) => (
-          <li key={item.name + item.quote.slice(0, 24)} className="w-[88%] shrink-0 snap-start sm:w-[34rem]">
-            <Card item={item} />
-          </li>
-        ))}
-      </ul>
-      <div className="mt-6 flex items-center gap-3">
-        <button type="button" className={button} onClick={() => move(-1)} disabled={current === 0}>
-          <span aria-hidden="true">←</span>
-          <span className="sr-only">Previous recommendation</span>
-        </button>
-        <button type="button" className={button} onClick={() => move(1)} disabled={atEnd}>
-          <span aria-hidden="true">→</span>
-          <span className="sr-only">Next recommendation</span>
-        </button>
-        <p className="ml-2 font-mono text-xs text-muted" aria-live="polite">
-          {String(current + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export function Recommendations() {
   if (recommendations.length === 0) return null;
 
   return (
     <Section id="recommendations" title="What it is like to work with me.">
       {recommendations.length >= 3 ? (
-        <Carousel items={recommendations} />
+        // Three or more quotes scroll in a row. The trailing spacer lets the last card reach the left edge, so every card gets its own stop.
+        <Carousel
+          items={recommendations}
+          label="Recommendations"
+          itemLabel="recommendation"
+          getKey={(item) => item.name + item.quote.slice(0, 24)}
+          renderItem={(item) => <Card item={item} />}
+          itemClassName="w-[88%] sm:w-[34rem]"
+          trackClassName="after:w-[calc(12%-1.25rem)] after:shrink-0 after:content-[''] sm:after:w-[calc(100%-35.25rem)]"
+        />
       ) : (
         // One or two quotes fit on screen, so there is nothing to scroll.
         <ul className={`grid gap-5 ${recommendations.length === 2 ? "md:grid-cols-2" : "max-w-3xl"}`}>

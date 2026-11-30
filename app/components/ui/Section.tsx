@@ -11,7 +11,7 @@ export function Section({ id, title, children }: Props) {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <h2
           id={`${id}-title`}
-          className="max-w-2xl font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+          className="reveal max-w-2xl font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
         >
           {title}
         </h2>
