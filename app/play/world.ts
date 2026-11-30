@@ -136,7 +136,7 @@ const NEAR_DISTANCE = 8;
 const CAR_RADIUS = 1.35;
 
 const MAX_SPEED = 19;
-const BOOST_SPEED = 28;
+const BOOST_SPEED = 34;
 const MAX_REVERSE = 7;
 const ACCELERATION = 24;
 const BRAKING = 38;
@@ -321,11 +321,49 @@ function buildCar(accent: THREE.Color) {
     for (const y of [0.32, 0.52]) box(reach, 0.04, 0.08, carbon, Math.sign(x) * (0.3 + reach / 2), y, z);
   }
 
+  // Twin exhaust pipes poking out under the rain light.
+  for (const side of [-1, 1]) {
+    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.22, 10), carbon);
+    pipe.rotation.x = Math.PI / 2;
+    pipe.position.set(side * 0.2, 0.3, -1.84);
+    tilt.add(pipe);
+  }
+
   car.traverse((object) => {
     if (object instanceof THREE.Mesh) object.castShadow = true;
   });
 
-  return { car, tilt, wheels, steering, paint, tail };
+  // Exhaust flames, shown only while boosting: an orange cone with a hotter core inside it, one per pipe. Each is
+  // one unit long with its base at the pipe and its tip pointing backwards, so scaling z sets the length.
+  const flameGeometry = new THREE.ConeGeometry(0.1, 1, 10, 1, true);
+  flameGeometry.translate(0, 0.5, 0);
+  flameGeometry.rotateX(-Math.PI / 2);
+  const flameMaterial = (color: number, opacity: number) =>
+    new THREE.MeshBasicMaterial({
+      color,
+      transparent: true,
+      opacity,
+      depthWrite: false,
+      fog: false,
+      toneMapped: false,
+    });
+  const outerFlame = flameMaterial(0xff6a1a, 0.85);
+  const innerFlame = flameMaterial(0xfff0b0, 0.95);
+  const flames: THREE.Group[] = [];
+  for (const side of [-1, 1]) {
+    const flame = new THREE.Group();
+    flame.position.set(side * 0.2, 0.3, -1.95);
+    flame.visible = false;
+    const outer = new THREE.Mesh(flameGeometry, outerFlame);
+    const inner = new THREE.Mesh(flameGeometry, innerFlame);
+    inner.scale.set(0.55, 0.55, 0.6);
+    inner.renderOrder = 1;
+    flame.add(outer, inner);
+    tilt.add(flame);
+    flames.push(flame);
+  }
+
+  return { car, tilt, wheels, steering, paint, tail, flames };
 }
 
 export function createWorld(
@@ -1364,6 +1402,8 @@ export function createWorld(
   let squeakWait = 0;
   let wasStopping = false;
   const cameraTarget = new THREE.Vector3();
+  /** How fully the exhaust flames are out, from 0 to 1. */
+  let flameLevel = 0;
   let near: string | null = null;
   let clock = 0;
   let pinsDown = 0;
@@ -1888,7 +1928,7 @@ export function createWorld(
   }
 
   function draw(dt: number) {
-    const speedRatio = Math.min(Math.abs(car.speed) / MAX_SPEED, 1.5);
+    const speedRatio = Math.min(Math.abs(car.speed) / MAX_SPEED, BOOST_SPEED / MAX_SPEED);
     sound.engine(speedRatio, input.up !== input.down && !input.brake);
     drawName();
 
@@ -1898,6 +1938,18 @@ export function createWorld(
     for (const wheel of vehicle.wheels) wheel.rotation.x += (car.speed / 0.42) * dt;
     for (const pivot of vehicle.steering) pivot.rotation.y = car.steer;
     vehicle.tail.emissiveIntensity = input.brake || (input.down && car.speed > 0.5) ? 2.4 : 0.6;
+
+    // Flames shoot from the exhausts for as long as a boost holds the car above its own top speed.
+    flameLevel = THREE.MathUtils.damp(flameLevel, car.speed > MAX_SPEED + 0.5 ? 1 : 0, 14, dt);
+    vehicle.flames.forEach((flame, index) => {
+      flame.visible = flameLevel > 0.03;
+      const flicker = reducedMotion ? 1 : 0.8 + 0.2 * Math.sin(clock * 70 + index * 2) + Math.random() * 0.15;
+      flame.scale.set(
+        flameLevel * (0.9 + flicker * 0.3),
+        flameLevel * (0.9 + flicker * 0.3),
+        flameLevel * flicker * 1.9,
+      );
+    });
 
     // Fixed-angle camera that trails the car, looks a little ahead of it, and
     // pulls back slightly while boosting.
